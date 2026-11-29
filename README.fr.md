@@ -272,6 +272,8 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD se
 ```
 
 - `--via force` : le CLI n'a pas d'indexeur d'offres pour le testnet, vous ouvrez donc le canal directement.
+- Le CLI 0.10.4 n'a que `--prompt`, qui envoie un tour v1 (4.3) : la réponse peut prolonger votre demande jusqu'à
+  `--max-tokens`. C'est normal pour ce test ; gardez `--max-tokens` petit.
 - `--max-flop` est le séquestre, donc le prix : un règlement coopératif le verse en entier au mineur. Les frais
   d'ouverture ajoutent environ 0,0084 FLOP, soit environ 0,0134 FLOP au total.
 - Le mineur a 60 secondes pour répondre et le canal vit 1 200 secondes. Le règlement coopératif arrive en général 3 à
@@ -337,14 +339,15 @@ console.log(claim.outcome, claim.nonce);
 
 // 2. Une session payée chez un mineur qui a passé les contrôles du 3.4 (ou de la section 5 du guide de terrain).
 //    MINER_ADDRESS, MINER_ENDPOINT, SLUG et saveSecretly sont à fournir par vous.
+const chat = { version: 'flop.chat-turn.v2' as const, model: SLUG, max_tokens: 64,   // un tour structuré v2 (4.3)
+               messages: [{ role: 'user' as const, content: 'Reply with one short sentence.' }] };
 const result = await runDirectSession({
   api: client.api,
   signer: client.signer,
   miner: MINER_ADDRESS,
   endpoint: MINER_ENDPOINT,                                  // https://hote
   model: SLUG,                                               // requested_slug de la preuve du mineur
-  chat: { version: 'flop.chat-turn.v2', model: SLUG, max_tokens: 64,
-          messages: [{ role: 'user', content: 'Reply with one short sentence.' }] },
+  chat,                                                      // pas `messages` ni `prompt`, qui envoient un tour v1
   maxFlop: 5_000_000_000_000_000n,                           // 0,005 FLOP (18 décimales)
   via: 'force',
   maxDurationSeconds: 1200,
@@ -358,7 +361,8 @@ console.log(result.reply, result.settleTx);
 - Le SDK vérifie l'identité du mineur et chaque reçu avant de payer, tente un règlement coopératif, et se rabat sur un
   règlement forcé.
 - Ajoutez `onVerified` pour transmettre la réponse à votre utilisateur dès qu'elle est vérifiée, sans attendre le
-  règlement. N'y levez jamais d'exception : cela interrompt le paiement.
+  règlement. Lisez-la avec `computeChannel.renderDirectChat(receipt, chat).content`, comme le SDK construit
+  `result.reply`. N'y levez jamais d'exception : cela interrompt le paiement.
 
 ### 4.3 Tours de conversation : utilisez la v2
 

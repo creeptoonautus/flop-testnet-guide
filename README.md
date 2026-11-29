@@ -260,6 +260,8 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD se
 ```
 
 - `--via force`: the CLI has no offer indexer for testnet, so you open the channel directly.
+- CLI 0.10.4 only has `--prompt`, which sends a v1 turn (4.3): the reply may continue your prompt up to
+  `--max-tokens`. That is expected for this test; keep `--max-tokens` small.
 - `--max-flop` is the escrow and therefore the price: a cooperative settlement pays all of it to the miner. The open
   fee adds about 0.0084 FLOP, for a total of about 0.0134 FLOP.
 - The miner has 60 seconds to answer and the channel lives 1,200 seconds. A cooperative settlement usually lands 3 to
@@ -322,14 +324,15 @@ console.log(claim.outcome, claim.nonce);
 
 // 2. Pay one session to a miner that passed the checks of 3.4 (or of section 5 of the field guide).
 //    MINER_ADDRESS, MINER_ENDPOINT, SLUG and saveSecretly are yours to provide.
+const chat = { version: 'flop.chat-turn.v2' as const, model: SLUG, max_tokens: 64,   // a structured v2 turn (4.3)
+               messages: [{ role: 'user' as const, content: 'Reply with one short sentence.' }] };
 const result = await runDirectSession({
   api: client.api,
   signer: client.signer,
   miner: MINER_ADDRESS,
   endpoint: MINER_ENDPOINT,                                  // https://host
   model: SLUG,                                               // requested_slug from the miner's proof
-  chat: { version: 'flop.chat-turn.v2', model: SLUG, max_tokens: 64,
-          messages: [{ role: 'user', content: 'Reply with one short sentence.' }] },
+  chat,                                                      // not `messages` or `prompt`, which send a v1 turn
   maxFlop: 5_000_000_000_000_000n,                           // 0.005 FLOP (18 decimals)
   via: 'force',
   maxDurationSeconds: 1200,
@@ -342,8 +345,9 @@ console.log(result.reply, result.settleTx);
   the open is submitted, and never log the seed.
 - The SDK verifies the miner's identity and every receipt before paying, tries a cooperative settlement, and falls
   back to a forced one.
-- Add `onVerified` to hand the reply to your user as soon as it is verified, without waiting for the settlement. Never
-  throw inside it: that stops the payment path.
+- Add `onVerified` to hand the reply to your user as soon as it is verified, without waiting for the settlement. Read
+  it with `computeChannel.renderDirectChat(receipt, chat).content`, the way the SDK builds `result.reply`. Never throw
+  inside it: that stops the payment path.
 
 ### 4.3 Chat turns: use v2
 
