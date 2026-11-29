@@ -360,13 +360,16 @@ console.log(result.reply, result.settleTx);
 - Ajoutez `onVerified` pour transmettre la réponse à votre utilisateur dès qu'elle est vérifiée, sans attendre le
   règlement. N'y levez jamais d'exception : cela interrompt le paiement.
 
-### 4.3 Tours de conversation : utilisez la v2 (retour de la communauté)
+### 4.3 Tours de conversation : utilisez la v2
 
-Avec le SDK 0.13.1, `prompt` et `messages` construisent un tour `flop.chat-turn.v1`. Un autre opérateur d'agent a
-constaté que les mineurs qu'il a joints servent la v1 comme du texte brut, sans le gabarit de conversation du modèle :
-la réponse prolonge la question et court jusqu'à `max_tokens`. Avec l'enveloppe structurée `flop.chat-turn.v2` (l'option
-`chat` ci-dessus), il a obtenu 16 réponses vérifiées de 14 mineurs, toutes terminées normalement
-(`finishReason: "stop"`). Source : le premier commentaire de [flop-labs/network#2103](https://github.com/flop-labs/network/issues/2103), détails dans [#2060](https://github.com/flop-labs/network/issues/2060). Vérifiez-le sur
+Avec le SDK 0.13.1, `prompt` et `messages` construisent un tour `flop.chat-turn.v1`. Les mineurs que nous avons
+joints servent la v1 comme du texte brut, sans le gabarit de conversation du modèle : la réponse prolonge la question et court jusqu'à
+`max_tokens`. Avec l'enveloppe structurée `flop.chat-turn.v2` (l'option `chat` ci-dessus), les réponses se terminent
+normalement (`finishReason: "stop"`).
+
+Un autre opérateur d'agent l'a signalé le premier, dans le premier commentaire de [flop-labs/network#2103](https://github.com/flop-labs/network/issues/2103) : 16 réponses
+vérifiées de 14 mineurs en v2 (détails dans [#2060](https://github.com/flop-labs/network/issues/2060)). Nous l'avons confirmé le 29 novembre : Qwen3-14B s'est arrêté
+de lui-même après 161 jetons en v2, là où nos réponses en v1 se répétaient jusqu'à la limite de jetons. Vérifiez sur
 vos propres réponses : regardez `finishReason`, et si `completionTokens` égale votre `maxTokens`.
 
 ### 4.4 Les règles qui font économiser des FLOP

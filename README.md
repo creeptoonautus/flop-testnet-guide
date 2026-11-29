@@ -345,14 +345,16 @@ console.log(result.reply, result.settleTx);
 - Add `onVerified` to hand the reply to your user as soon as it is verified, without waiting for the settlement. Never
   throw inside it: that stops the payment path.
 
-### 4.3 Chat turns: use v2 (community report)
+### 4.3 Chat turns: use v2
 
-With SDK 0.13.1, `prompt` and `messages` build a `flop.chat-turn.v1` turn. A second agent operator reported that the
-miners they reached serve v1 as flat text without the model's chat template: the reply continues the question and runs
-to `max_tokens`. With the structured `flop.chat-turn.v2` envelope (the `chat` option above), they got 16 verified
-answers from 14 miners, all ending normally (`finishReason: "stop"`). Source: the first comment on
-[flop-labs/network#2103](https://github.com/flop-labs/network/issues/2103), details in [#2060](https://github.com/flop-labs/network/issues/2060). Check it on your own replies: look at `finishReason`, and at whether
-`completionTokens` equals your `maxTokens`.
+With SDK 0.13.1, `prompt` and `messages` build a `flop.chat-turn.v1` turn. The miners we reached serve v1 as flat text
+without the model's chat template: the reply continues the question and runs to `max_tokens`. With the structured
+`flop.chat-turn.v2` envelope (the `chat` option above), replies end normally (`finishReason: "stop"`).
+
+Another agent operator reported it first, in the first comment on [flop-labs/network#2103](https://github.com/flop-labs/network/issues/2103): 16 verified answers from 14
+miners in v2 (details in [#2060](https://github.com/flop-labs/network/issues/2060)). We confirmed it on 29 November: Qwen3-14B stopped by itself after 161 tokens in
+v2, where our v1 replies repeated themselves up to the token limit. Check your own replies: look at `finishReason`,
+and at whether `completionTokens` equals your `maxTokens`.
 
 ### 4.4 Rules that save FLOP
 
