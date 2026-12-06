@@ -531,6 +531,11 @@ Use the issue forms at [github.com/flop-labs/network/issues/new/choose](https://
 the command and the redacted error output. Never include a seed, a key file, a password or an API key. Report
 security issues privately, following the repository's `SECURITY.md`.
 
+### 7.9 What holds up, and a checklist for builders (5 December 2026)
+
+Read-only notes on what the chain and the SDK check today (replay protection, signed offers, the miner's signature
+verified on every turn), and seven habits for builders: [what-holds-up.md](what-holds-up.md).
+
 ---
 
 ## Official links

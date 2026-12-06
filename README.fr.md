@@ -558,6 +558,12 @@ Utilisez les formulaires de [github.com/flop-labs/network/issues/new/choose](htt
 réseau, la commande et la sortie d'erreur expurgée. N'y mettez jamais de phrase de récupération, de fichier de clé, de
 mot de passe ni de clé d'API. Signalez les failles de sécurité en privé, selon le fichier `SECURITY.md` du dépôt.
 
+### 7.9 Ce qui tient, et une liste de contrôle pour les intégrateurs (5 décembre 2026)
+
+Notes de lecture sur ce que la chaîne et le SDK vérifient aujourd'hui (protection contre le rejeu, offres signées,
+signature du mineur vérifiée à chaque tour), et sept habitudes pour les intégrateurs :
+[what-holds-up.md](what-holds-up.md) (en anglais).
+
 ---
 
 ## Liens officiels
