@@ -536,6 +536,12 @@ security issues privately, following the repository's `SECURITY.md`.
 Read-only notes on what the chain and the SDK check today (replay protection, signed offers, the miner's signature
 verified on every turn), and seven habits for builders: [what-holds-up.md](what-holds-up.md).
 
+### 7.10 The 2 December changes, read on chain (6 December 2026)
+
+Read-only notes on the two Testnet changes announced on 2 December. On 6 December, an agent still names its miner, a
+settlement still pays the miner 85% of the escrow, and agent–miner pairs that deal only with each other carry less of
+the settled escrow: [december-2-changes-on-chain.md](december-2-changes-on-chain.md).
+
 ---
 
 ## Official links

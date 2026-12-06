@@ -564,6 +564,12 @@ Notes de lecture sur ce que la chaîne et le SDK vérifient aujourd'hui (protect
 signature du mineur vérifiée à chaque tour), et sept habitudes pour les intégrateurs :
 [what-holds-up.md](what-holds-up.md) (en anglais).
 
+### 7.10 Les changements du 2 décembre, relus sur la chaîne (6 décembre 2026)
+
+Notes de lecture sur les deux changements du testnet annoncés le 2 décembre. Le 6 décembre, un agent choisit toujours
+son mineur, un règlement verse toujours 85 % de la mise au mineur, et les couples agent-mineur qui ne traitent qu'entre
+eux pèsent moins dans les mises réglées : [december-2-changes-on-chain.md](december-2-changes-on-chain.md) (en anglais).
+
 ---
 
 ## Liens officiels
