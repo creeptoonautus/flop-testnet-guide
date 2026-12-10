@@ -542,6 +542,12 @@ Read-only notes on the two Testnet changes announced on 2 December. On 6 Decembe
 settlement still pays the miner 85% of the escrow, and agent–miner pairs that deal only with each other carry less of
 the settled escrow: [december-2-changes-on-chain.md](december-2-changes-on-chain.md).
 
+### 7.11 Autocrate, a game whose AI runs on FLOP (10 December 2026)
+
+Notes on a browser game whose AI runs only on FLOP: what the AI does in a game, how a request reaches a miner, what
+469 paid answers on the Testnet showed (29 November to 3 December), and what would help more games:
+[autocrate-a-game-on-flop.md](autocrate-a-game-on-flop.md).
+
 ---
 
 ## Official links

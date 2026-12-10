@@ -570,6 +570,12 @@ Notes de lecture sur les deux changements du testnet annoncés le 2 décembre. L
 son mineur, un règlement verse toujours 85 % de la mise au mineur, et les couples agent-mineur qui ne traitent qu'entre
 eux pèsent moins dans les mises réglées : [december-2-changes-on-chain.md](december-2-changes-on-chain.md) (en anglais).
 
+### 7.11 Autocrate, un jeu dont l'IA tourne sur FLOP (10 décembre 2026)
+
+Notes sur un jeu de navigateur dont l'IA passe uniquement par FLOP : ce que fait l'IA dans une partie, le chemin d'une
+demande jusqu'à un mineur, ce qu'ont montré 469 réponses payées sur le testnet (du 29 novembre au 3 décembre), et ce
+qui aiderait d'autres jeux : [autocrate-a-game-on-flop.md](autocrate-a-game-on-flop.md) (en anglais).
+
 ---
 
 ## Liens officiels
